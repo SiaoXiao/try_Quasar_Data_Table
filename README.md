@@ -32,3 +32,33 @@ This project utilizes Quasar as the build tool, Vue3 as the front-end framework,
 1. Run `npm i` or `npm install` to install the Node.js dependencies.
 2. Run `npm run dev` to run server. Server is listening on localhost:5173.
 3. Open `http://localhost:8080/` in your browser.
+
+## 🔒 異動紀錄
+
+### 2026-12-24：倉庫由公開改為私人
+
+**評估原因**
+
+GitHub Dependabot 在本專案偵測到以下尚未修復的安全漏洞，因此在更新完成前，先將倉庫改為私人。
+
+| 套件 | 嚴重程度 | CVE | 風險 |
+| --- | --- | --- | --- |
+| websocket-driver | 嚴重 | CVE-2026-140004 | 惡意訊息可造成訊息損毀或服務中斷 |
+| webpack-dev-middleware | 高 | CVE-2026-76844 | 路徑穿越，可能讀取到輸出目錄以外的檔案 |
+| cross-spawn | 高 | CVE-2026-137197 | 在 Windows 上可能被注入指令 |
+| node-forge | 高 | CVE-2026-85393、CVE-2026-119192 | RSA 簽章可能被偽造 |
+
+**解決做法**
+
+這些都是間接相依套件，先將 @quasar/app-webpack 更新到最新版，再確認下列套件是否達到修補版本；若仍未達到，在 package.json 用 overrides 指定版本。
+
+| 套件 | 修補版本 |
+| --- | --- |
+| websocket-driver | 0.8.0 以上 |
+| webpack-dev-middleware | 7.4.6 以上，8.x 則需 8.3.0 以上 |
+| cross-spawn | 7.1.1 以上，6.x 則需 6.0.8 以上 |
+| node-forge | 1.4.1 以上 |
+
+更新後執行 npm run dev 與 npm run build 確認功能正常。修復完成前，不要將開發伺服器開放到網路上。
+
+**狀態**：倉庫已改為私人，套件尚未更新。
