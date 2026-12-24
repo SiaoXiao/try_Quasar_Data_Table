@@ -1,8 +1,8 @@
 <h1 align="center">Quasar Data Table</h1>
 <p align="center">
   <img src="https://img.shields.io/badge/npm-v8.15.0-blue" >
-  <img src="https://img.shields.io/badge/vue-v3.0.0-green">
-  <img src="https://img.shields.io/badge/quasar-v2.6.0-yellow">
+  <img src="https://img.shields.io/badge/vue-v3.5.48-green">
+  <img src="https://img.shields.io/badge/quasar-v2.37.0-yellow">
 </p>
 
 ![This is the demo page](./preview.jpg)
@@ -35,11 +35,36 @@ This project utilizes Quasar as the build tool, Vue3 as the front-end framework,
 
 ## 🔒 異動紀錄
 
+### 2026-12-24：安全性重大更新
+
+**原因**
+
+GitHub Dependabot 在本專案偵測到 213 則安全警示，其中 7 則為嚴重等級。
+
+**更新內容**
+
+| 項目 | 更新前 | 更新後 |
+| --- | --- | --- |
+| quasar | 2.13.1 | 2.37.0 |
+| @quasar/app-webpack | 3.11.3 | 3.15.1 |
+| vue | 3.3.8 | 3.5.48 |
+| axios | 1.6.1 | 1.23.0 |
+| Node.js 需求 | 12.22.1 以上 | 20.19.0 以上 |
+
+其他有漏洞的間接相依套件也一併更新到修補版本。
+
+**配合調整的程式碼**
+
+- 以 `overrides` 將 webpack-dev-server、websocket-driver 等間接相依套件指定到修補版本
+- `src/css/app.scss` 補上圖示字型樣式，避免新版 Quasar 的圖示顯示成文字
+
+**結果**：更新後 `npm audit` 回報 0 個漏洞，打包成功，主要頁面與更新前比對顯示正常。
+
 ### 2026-12-24：倉庫由公開改為私人
 
 **評估原因**
 
-GitHub Dependabot 在本專案偵測到以下尚未修復的安全漏洞，因此在更新完成前，先將倉庫改為私人。
+GitHub Dependabot 在本專案偵測到安全漏洞（以下為通知中列出的部分），因此在更新完成前，先將倉庫改為私人。
 
 | 套件 | 嚴重程度 | CVE | 風險 |
 | --- | --- | --- | --- |
@@ -61,4 +86,4 @@ GitHub Dependabot 在本專案偵測到以下尚未修復的安全漏洞，因�
 
 更新後執行 npm run dev 與 npm run build 確認功能正常。修復完成前，不要將開發伺服器開放到網路上。
 
-**狀態**：倉庫已改為私人，套件尚未更新。
+**狀態**：已完成。漏洞已於同日修復，見上方「安全性重大更新」。

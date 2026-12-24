@@ -4,3 +4,8 @@
 *{
   font-family: 'Noto Sans', sans-serif;
 }
+
+// Quasar 2.37 將圖示文字包在 span 內，需保留圖示字型
+.q-icon * {
+  font-family: inherit;
+}
